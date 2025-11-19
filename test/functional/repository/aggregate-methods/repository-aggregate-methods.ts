@@ -4,6 +4,7 @@ import {
     createTestingConnections,
 } from "../../../utils/test-utils"
 import { Post } from "./entity/Post"
+import { PostLike } from "./entity/PostLike"
 import { LessThan, DataSource } from "../../../../src"
 import { expect } from "chai"
 
@@ -11,7 +12,7 @@ describe("repository > aggregate methods", () => {
     let connections: DataSource[]
     before(async () => {
         connections = await createTestingConnections({
-            entities: [Post],
+            entities: [Post, PostLike],
             schemaCreate: true,
             dropSchema: true,
         })
@@ -22,6 +23,16 @@ describe("repository > aggregate methods", () => {
                     const post = new Post()
                     post.id = i
                     post.counter = i + 1
+
+                    const postLikes = [
+                        ...Array.from({ length: post.counter }),
+                    ].map((likeData, index) => {
+                        const like = new PostLike()
+                        like.userId = index + 1
+                        return like
+                    })
+                    post.likes = postLikes
+
                     await connection.getRepository(Post).save(post)
                 }
             }),
