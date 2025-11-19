@@ -1091,7 +1091,7 @@ export class EntityManager {
         }
 
         const result = await this.createQueryBuilder(entityClass, metadata.name)
-            .setFindOptions({ where })
+            .setFindOptions({ where, loadEagerRelations: false })
             .select(
                 `${fnName}(${this.connection.driver.escape(
                     column.databaseName,
